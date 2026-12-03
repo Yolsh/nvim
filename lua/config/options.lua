@@ -26,3 +26,5 @@ vim.opt.swapfile = false
 vim.opt.backup = false
 
 vim.opt.winborder = "rounded"
+
+vim.opt.cmdheight = 0

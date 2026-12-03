@@ -10,19 +10,23 @@ if expand('%') == '' && !&modified && line('$') <= 1 && getline(1) == ''
 endif
 let s:shortmess_save = &shortmess
 set shortmess+=aoO
-badd +24 lua/plugins/utility/mini.lua
-badd +36 flake.nix
-badd +1 lua/plugins/ui/mini.lua
-badd +26 lua/plugins/utility/utils.lua
-badd +14 lua/config/autocmds.lua
+badd +32 lua/plugins/utility/mini.lua
+badd +45 flake.nix
+badd +15 lua/plugins/ui/mini.lua
+badd +19 lua/plugins/utility/utils.lua
+badd +17 lua/config/autocmds.lua
 badd +28 lua/config/options.lua
+badd +26 lua/plugins/lspconfig/conform.lua
+badd +75 lua/plugins/lspconfig/lspconfig.lua
+badd +1 lua/config/binds.lua
+badd +7 lua/plugins/ui/lualine.lua
 argglobal
 %argdel
-edit flake.nix
+edit lua/config/options.lua
 argglobal
-balt lua/config/autocmds.lua
+balt lua/plugins/utility/mini.lua
 setlocal foldmethod=manual
-setlocal foldexpr=0
+setlocal foldexpr=v:lua.vim.treesitter.foldexpr()
 setlocal foldmarker={{{,}}}
 setlocal foldignore=#
 setlocal foldlevel=0
@@ -31,12 +35,12 @@ setlocal foldnestmax=20
 setlocal foldenable
 silent! normal! zE
 let &fdl = &fdl
-let s:l = 45 - ((26 * winheight(0) + 18) / 36)
+let s:l = 30 - ((29 * winheight(0) + 18) / 37)
 if s:l < 1 | let s:l = 1 | endif
 keepjumps exe s:l
 normal! zt
-keepjumps 45
-normal! 020|
+keepjumps 30
+normal! 021|
 lcd ~/Documents/Personal/neovim
 tabnext 1
 if exists('s:wipebuf') && len(win_findbuf(s:wipebuf)) == 0 && getbufvar(s:wipebuf, '&buftype') isnot# 'terminal'
