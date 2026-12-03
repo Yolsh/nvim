@@ -1,4 +1,4 @@
-local lua_path = os.getenv("CONFIG_ROOT")
+local lua_path = os.getenv("CONFIG_ROOT") .. "/lua"
 local plugin_dir = lua_path .. "/plugins"
 
 local plugin_files = vim.fn.split(vim.fn.globpath(plugin_dir, "**/*.lua"), "\n")
