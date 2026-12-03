@@ -21,7 +21,7 @@ require("mini.sessions").setup({
 	file = ".session",
 })
 
-require("remember").setup()
+require("remember")
 
 vim.keymap.set("n", "<leader>ss", function()
 	require("mini.sessions").write(".session")
