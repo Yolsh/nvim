@@ -12,14 +12,16 @@ navic.setup({
 	},
 })
 
-local function reverse_navic() -- this doesnt work correctly
+local function reverse_navic()
 	if not navic.is_available() then
 		return ""
 	end
 	local data = navic.get_data()
 	local reversed = {}
 	for i = #data, math.max(1, #data - 4), -1 do
-		table.insert(reversed, data[i])
+		if data then
+			table.insert(reversed, data[i])
+		end
 	end
 	local breadcrumbs = navic.format_data(reversed)
 	return #data > 5 and breadcrumbs .. "  .." or breadcrumbs
@@ -40,6 +42,7 @@ lualine.setup({
 		icons_enabled = true,
 		theme = custom_gruvbox,
 		globalstatus = true,
+		always_show_tabline = false,
 		section_separators = {
 			left = "",
 			right = "",
@@ -86,7 +89,6 @@ lualine.setup({
 
 vim.g.tpipeline_statusline = "%!v:lua.require'lualine'.tabline()"
 vim.g.tpipeline_restore = 1
-vim.opt.showtabline = 0
 
 vim.api.nvim_create_autocmd("LspAttach", {
 	callback = function()
