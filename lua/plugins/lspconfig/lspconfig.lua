@@ -50,7 +50,7 @@ require("blink.cmp").setup({
 		["<C-n>"] = { "select_next", "snippet_forward", "fallback" },
 		["<C-p>"] = { "select_prev", "snippet_backward", "fallback" },
 		["<C-w>"] = { "show", "hide" },
-		["<Tab>"] = { "accept", "fallback" },
+		["<C-l>"] = { "accept", "fallback" },
 	},
 	completion = {
 		trigger = {

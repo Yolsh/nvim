@@ -1,6 +1,6 @@
 vim.g.mapleader = " "
 
-vim.opt.exrc = true
+vim.o.exrc = true
 
 vim.opt.tabstop = 4
 vim.opt.softtabstop = 4

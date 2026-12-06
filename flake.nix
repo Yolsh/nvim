@@ -59,14 +59,14 @@
         '';
       in {
         default = pkgs.writeShellScriptBin "nvim" ''
-          export CONFIG_ROOT=${./.}
-              
-          export PATH="${pkgs.lib.makeBinPath packages}:$PATH"
+                export CONFIG_ROOT=${./.}
+                    
+          		export PATH="${pkgs.lib.makeBinPath packages}:$PATH"
 
-          exec ${pkgs.neovim-unwrapped}/bin/nvim \
-          --cmd "set packpath^=${pluginRuntime}" \
-          --cmd "set runtimepath^=${./.}" \
-          -u "$CONFIG_ROOT/init.lua" "$@"
+          		exec ${pkgs.neovim-unwrapped}/bin/nvim \
+          		--cmd "set packpath^=${pluginRuntime}" \
+          		--cmd "set runtimepath^=${./.}" \
+          		--cmd "source $CONFIG_ROOT/init.lua" "$@" 
         '';
       }
     );
