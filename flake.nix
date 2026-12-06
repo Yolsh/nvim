@@ -23,8 +23,9 @@
           nvim-navic
           vim-tpipeline
 
-          telescope-nvim # might replace with mini.pick
+          telescope-nvim
           plenary-nvim
+          telescope-ui-select-nvim
           harpoon2
 
           gitsigns-nvim
@@ -60,7 +61,7 @@
       in {
         default = pkgs.writeShellScriptBin "nvim" ''
                 export CONFIG_ROOT=${./.}
-                    
+              
           		export PATH="${pkgs.lib.makeBinPath packages}:$PATH"
 
           		exec ${pkgs.neovim-unwrapped}/bin/nvim \
