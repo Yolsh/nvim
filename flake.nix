@@ -35,6 +35,8 @@
 
           mini-nvim
           remember-nvim
+
+          render-markdown-nvim
         ];
 
         packages = with pkgs; [
@@ -61,7 +63,7 @@
       in {
         default = pkgs.writeShellScriptBin "nvim" ''
                 export CONFIG_ROOT=${./.}
-              
+            
           		export PATH="${pkgs.lib.makeBinPath packages}:$PATH"
 
           		exec ${pkgs.neovim-unwrapped}/bin/nvim \
