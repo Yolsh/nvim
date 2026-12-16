@@ -1,3 +1,5 @@
+require("render-markdown").setup()
+
 require("gruvbox").setup({
 	overrides = {
 		DiagnosticVirtualTextError = { fg = "#fb4934", bg = "#3c1f1e" },

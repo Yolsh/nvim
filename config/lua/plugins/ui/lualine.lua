@@ -35,6 +35,31 @@ for _, mode in ipairs({ "normal", "insert", "visual", "replace", "command", "ina
 	end
 end
 
+local keys = {}
+
+vim.on_key(function(key)
+	if vim.fn.reg_recording() ~= "" then
+		table.insert(keys, vim.fn.keytrans(key))
+	end
+end)
+
+local function macro_recording()
+	local reg = vim.fn.reg_recording()
+	if reg == "" then
+		keys = {}
+		return ""
+	end
+
+	local start = math.max(1, #keys - 14)
+	local last_keys = {}
+
+	for i = start, #keys do
+		table.insert(last_keys, keys[i])
+	end
+
+	return "REC @" .. reg .. ": " .. (#keys > 15 and "󰍻 " or "") .. table.concat(last_keys)
+end
+
 local lualine = require("lualine")
 
 lualine.setup({
@@ -61,9 +86,7 @@ lualine.setup({
 			"lsp_status",
 			{ "diagnostics", color = { bg = "#504945" } },
 		},
-		lualine_c = {
-			-- macro record show function
-		},
+		lualine_c = {},
 		lualine_x = {},
 		lualine_y = {
 			"filetype",
@@ -80,13 +103,14 @@ lualine.setup({
 	sections = {
 		lualine_a = {},
 		lualine_b = {},
-		lualine_c = {},
+		lualine_c = { macro_recording },
 		lualine_x = { reverse_navic },
 		lualine_y = {},
 		lualine_z = {},
 	},
 })
 
+vim.cmd("packadd vim-tpipeline")
 vim.g.tpipeline_statusline = "%!v:lua.require'lualine'.tabline()"
 vim.g.tpipeline_restore = 1
 
