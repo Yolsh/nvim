@@ -19,30 +19,38 @@
       pkgs: let
         plugins = with pkgs.vimPlugins;
           [
+            # colorscheme
             gruvbox-nvim
 
+            # lsp, lint, format
             nvim-lspconfig
-            blink-cmp
+            fidget-nvim
             nvim-treesitter
+            blink-cmp
             lazydev-nvim
             conform-nvim
             nvim-lint
-            fidget-nvim
 
+            # status line
             lualine-nvim
             nvim-navic
 
+            # navigation
             telescope-nvim
             plenary-nvim
             telescope-ui-select-nvim
             harpoon2
+            flash-nvim
 
+            # git
             gitsigns-nvim
             lazygit-nvim
 
+            # convenience
             mini-nvim
             remember-nvim
 
+            # misc
             render-markdown-nvim
           ]
           ++ [
@@ -82,7 +90,7 @@
       in {
         default = pkgs.writeShellScriptBin "nvim" ''
                 export CONFIG_ROOT=${./config}
-                  
+            
           		export PATH="${pkgs.lib.makeBinPath packages}:$PATH"
 
           		exec ${pkgs.neovim-unwrapped}/bin/nvim \
