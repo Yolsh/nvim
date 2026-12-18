@@ -1,5 +1,5 @@
 require("config.options")
-require("config.builtin")
+require("config.builtins")
 require("config.diagnostics")
 
 require("plugins")
