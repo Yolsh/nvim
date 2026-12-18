@@ -89,8 +89,8 @@
         '';
       in {
         default = pkgs.writeShellScriptBin "nvim" ''
-                export CONFIG_ROOT=${./config}
-            
+                export CONFIG_ROOT=${./src}
+                
           		export PATH="${pkgs.lib.makeBinPath packages}:$PATH"
 
           		exec ${pkgs.neovim-unwrapped}/bin/nvim \
