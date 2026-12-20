@@ -2,12 +2,12 @@ local flash = require("flash")
 
 flash.setup({
 	modes = {
-		search = {
-			enabled = true,
+		char = {
+			enabled = false,
 		},
 	},
 })
 
-vim.keymap.set({ "n", "x", "o" }, "<leader>f", function()
+vim.keymap.set({ "n", "x", "o" }, "<leader>s", function()
 	flash.jump()
 end)
